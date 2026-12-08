@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Menu | Ember &amp; Oak</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="logo">
+    <span class="logo-name">EMBER &amp; OAK</span>
+    <span class="logo-tag">Wood-Fired Pizzeria</span>
+  </a>
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li class="dropdown">
+        <a href="menu.html" class="active">Menu</a>
+        <div class="dropdown-content">
+          <a href="menu.html#pizzas">Pizzas</a>
+          <a href="menu.html#starters">Starters &amp; Salads</a>
+          <a href="menu.html#drinks">Drinks &amp; Desserts</a>
+        </div>
+      </li>
+      <li class="dropdown">
+        <a href="about.html">About</a>
+        <div class="dropdown-content">
+          <a href="about.html#story">Our Story</a>
+          <a href="about.html#hours">Hours &amp; Location</a>
+        </div>
+      </li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="banner">
+  <h1>Our Menu</h1>
+  <p>Every pizza is hand-stretched and baked to order in our oak-fired oven.</p>
+</section>
+
+<main>
+  <p class="menu-note">Gluten-free crust available on any 12" pizza for $3. Please let your server know about any allergies.</p>
+
+  <div class="menu-section" id="pizzas">
+    <h2>Pizzas</h2>
+    <table>
+      <tr>
+        <th>Pizza</th>
+        <th>Description</th>
+        <th class="price">12"</th>
+        <th class="price">16"</th>
+      </tr>
+      <tr>
+        <td class="item">Margherita</td>
+        <td class="desc">San Marzano tomato, fresh mozzarella, basil, olive oil</td>
+        <td class="price">$18</td>
+        <td class="price">$24</td>
+      </tr>
+      <tr>
+        <td class="item">Prosciutto &amp; Fig</td>
+        <td class="desc">Fig jam, prosciutto, gorgonzola, arugula, balsamic</td>
+        <td class="price">$19</td>
+        <td class="price">$26</td>
+      </tr>
+      <tr>
+        <td class="item">Diavola</td>
+        <td class="desc">Spicy soppressata, tomato, mozzarella, Calabrian chili honey</td>
+        <td class="price">$18</td>
+        <td class="price">$25</td>
+      </tr>
+      <tr>
+        <td class="item">Funghi Bianca</td>
+        <td class="desc">Roasted wild mushrooms, fontina, garlic cream, thyme</td>
+        <td class="price">$19</td>
+        <td class="price">$25</td>
+      </tr>
+      <tr>
+        <td class="item">Salsiccia</td>
+        <td class="desc">Fennel sausage, broccolini, smoked provolone, chili flake</td>
+        <td class="price">$19</td>
+        <td class="price">$26</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="menu-section" id="starters">
+    <h2>Starters &amp; Salads</h2>
+    <table>
+      <tr>
+        <th>Item</th>
+        <th>Description</th>
+        <th class="price">Price</th>
+      </tr>
+      <tr>
+        <td class="item">Burrata</td>
+        <td class="desc">Heirloom tomatoes, basil oil, grilled sourdough</td>
+        <td class="price">$14</td>
+      </tr>
+      <tr>
+        <td class="item">Wood-Fired Meatballs</td>
+        <td class="desc">Beef and pork, tomato sugo, whipped ricotta</td>
+        <td class="price">$13</td>
+      </tr>
+      <tr>
+        <td class="item">Caesar Salad</td>
+        <td class="desc">Little gem lettuce, parmesan, garlic breadcrumbs</td>
+        <td class="price">$11</td>
+      </tr>
+      <tr>
+        <td class="item">Arugula Salad</td>
+        <td class="desc">Shaved fennel, lemon, pecorino, toasted pine nuts</td>
+        <td class="price">$11</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="menu-section" id="drinks">
+    <h2>Drinks &amp; Desserts</h2>
+    <table>
+      <tr>
+        <th>Item</th>
+        <th>Description</th>
+        <th class="price">Price</th>
+      </tr>
+      <tr>
+        <td class="item">House Tiramisu</td>
+        <td class="desc">Espresso-soaked ladyfingers, mascarpone, cocoa</td>
+        <td class="price">$10</td>
+      </tr>
+      <tr>
+        <td class="item">Nutella Calzone</td>
+        <td class="desc">Wood-fired, powdered sugar, sea salt</td>
+        <td class="price">$9</td>
+      </tr>
+      <tr>
+        <td class="item">Negroni</td>
+        <td class="desc">Gin, Campari, sweet vermouth</td>
+        <td class="price">$13</td>
+      </tr>
+      <tr>
+        <td class="item">Italian Red or White</td>
+        <td class="desc">Rotating selection by the glass</td>
+        <td class="price">$11</td>
+      </tr>
+      <tr>
+        <td class="item">San Pellegrino</td>
+        <td class="desc">Limonata, Aranciata, or sparkling water</td>
+        <td class="price">$4</td>
+      </tr>
+  <tr>
+        <td class="item">Soda</td>
+        <td class="desc">Rotating selection</td>
+        <td class="price">$6</td>
+      </tr>
+    </table>
+  </div>
+</main>
+
+<footer>
+  <p>Ember &amp; Oak Pizzeria | 2215 Blake St, Denver, CO | (303) 555-5555</p>
+  <p>&copy; 2026 Ember &amp; Oak. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

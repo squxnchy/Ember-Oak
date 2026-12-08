@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact | Ember &amp; Oak</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="logo">
+    <span class="logo-name">EMBER &amp; OAK</span>
+    <span class="logo-tag">Wood-Fired Pizzeria</span>
+  </a>
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li class="dropdown">
+        <a href="menu.html">Menu</a>
+        <div class="dropdown-content">
+          <a href="menu.html#pizzas">Pizzas</a>
+          <a href="menu.html#starters">Starters &amp; Salads</a>
+          <a href="menu.html#drinks">Drinks &amp; Desserts</a>
+        </div>
+      </li>
+      <li class="dropdown">
+        <a href="about.html">About</a>
+        <div class="dropdown-content">
+          <a href="about.html#story">Our Story</a>
+          <a href="about.html#hours">Hours &amp; Location</a>
+        </div>
+      </li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="banner">
+  <h1>Contact Us</h1>
+  <p>Questions, large parties, or feedback? Send us a message and we'll get back to you within a day.</p>
+</section>
+
+<main>
+  <div class="contact-wrap">
+    <div class="form-box">
+      <h2>Send a Message</h2>
+      <form id="contactForm" onsubmit="return validateForm()" novalidate>
+        <label for="name">Name <span class="required">*</span></label>
+        <input type="text" id="name" name="name">
+        <span class="error" id="nameError"></span>
+
+        <label for="email">Email <span class="required">*</span></label>
+        <input type="text" id="email" name="email">
+        <span class="error" id="emailError"></span>
+
+        <label for="phone">Phone (optional)</label>
+        <input type="text" id="phone" name="phone" placeholder="303-555-1234">
+        <span class="error" id="phoneError"></span>
+
+        <label for="reason">Reason for Contact <span class="required">*</span></label>
+        <select id="reason" name="reason">
+          <option value="">-- Choose one --</option>
+          <option value="question">General Question</option>
+          <option value="party">Large Party / Event</option>
+          <option value="feedback">Feedback</option>
+        </select>
+        <span class="error" id="reasonError"></span>
+
+        <label for="message">Message <span class="required">*</span></label>
+        <textarea id="message" name="message"></textarea>
+        <span class="error" id="messageError"></span>
+
+        <button type="submit" class="submit-btn">Send Message</button>
+      </form>
+      <div class="success-msg" id="successMsg"></div>
+    </div>
+
+    <div class="info-box">
+      <h3>Visit Us</h3>
+      <p>2215 Blake St<br>Denver, CO 80205</p>
+      <h3>Call Us</h3>
+      <p>(303) 555-5555</p>
+      <h3>Email</h3>
+      <p>hello@emberandoak.com</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p>Ember &amp; Oak Pizzeria | 2215 Blake St, Denver, CO | (303) 555-5555</p>
+  <p>&copy; 2026 Ember &amp; Oak. All rights reserved.</p>
+</footer>
+
+<script>
+// clears old error messages and red borders
+function clearErrors() {
+  var fields = ["name", "email", "phone", "reason", "message"];
+  for (var i = 0; i < fields.length; i++) {
+    document.getElementById(fields[i] + "Error").innerHTML = "";
+    document.getElementById(fields[i]).classList.remove("input-error");
+  }
+}
+
+// shows an error under a field
+function showError(field, message) {
+  document.getElementById(field + "Error").innerHTML = message;
+  document.getElementById(field).classList.add("input-error");
+}
+
+function validateForm() {
+  clearErrors();
+  document.getElementById("successMsg").style.display = "none";
+
+  var name = document.getElementById("name").value.trim();
+  var email = document.getElementById("email").value.trim();
+  var phone = document.getElementById("phone").value.trim();
+  var reason = document.getElementById("reason").value;
+  var message = document.getElementById("message").value.trim();
+  var isValid = true;
+
+  // name check
+  if (name == "") {
+    showError("name", "Please enter your name.");
+    isValid = false;
+  } else if (name.length < 2) {
+    showError("name", "Name must be at least 2 characters.");
+    isValid = false;
+  }
+
+  // email check
+  var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (email == "") {
+    showError("email", "Please enter your email.");
+    isValid = false;
+  } else if (!emailPattern.test(email)) {
+    showError("email", "Please enter a valid email (example: name@email.com).");
+    isValid = false;
+  }
+
+  // phone is optional, but check it if they typed something
+  var phonePattern = /^\(?\d{3}\)?[-\s.]?\d{3}[-\s.]?\d{4}$/;
+  if (phone != "" && !phonePattern.test(phone)) {
+    showError("phone", "Please enter a 10 digit phone number.");
+    isValid = false;
+  }
+
+  // reason check
+  if (reason == "") {
+    showError("reason", "Please pick a reason.");
+    isValid = false;
+  }
+
+  // message check
+  if (message == "") {
+    showError("message", "Please enter a message.");
+    isValid = false;
+  } else if (message.length < 10) {
+    showError("message", "Message must be at least 10 characters.");
+    isValid = false;
+  }
+
+  // if everything is good, show a thank you and reset the form
+  if (isValid) {
+    var success = document.getElementById("successMsg");
+    success.innerHTML = "Thanks, " + name + "! Your message was sent. We'll get back to you soon.";
+    success.style.display = "block";
+    document.getElementById("contactForm").reset();
+  }
+
+  // returning false stops the page from reloading
+  return false;
+}
+</script>
+
+</body>
+</html>
